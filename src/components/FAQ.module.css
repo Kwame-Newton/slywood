@@ -1,0 +1,134 @@
+.section {
+  padding: 7rem 8vw;
+  background: var(--light-gray);
+}
+
+.inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+.left {
+  position: sticky;
+  top: 100px;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.body {
+  font-family: var(--font-body);
+  font-size: 0.97rem;
+  line-height: 1.7;
+  color: var(--gray);
+  margin-bottom: 2rem;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--black);
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.8rem;
+  border-radius: 2px;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.cta:hover {
+  background: var(--dark-2);
+  transform: translateY(-2px);
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.item {
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.item:first-child {
+  border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+.question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 0;
+  background: transparent;
+  font-family: var(--font-main);
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--black);
+  text-align: left;
+  gap: 1rem;
+  transition: color var(--transition);
+}
+
+.question:hover {
+  color: var(--accent-cyan);
+}
+
+.itemOpen .question {
+  color: var(--accent-cyan);
+}
+
+.icon {
+  font-size: 1.3rem;
+  font-weight: 300;
+  flex-shrink: 0;
+  color: var(--gray);
+  transition: color var(--transition);
+}
+
+.itemOpen .icon {
+  color: var(--accent-cyan);
+}
+
+.answer {
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.answer p {
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: var(--gray);
+  padding-bottom: 1.4rem;
+}
+
+@media (max-width: 768px) {
+  .inner { grid-template-columns: 1fr; gap: 3rem; }
+  .left { position: static; }
+}

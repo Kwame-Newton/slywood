@@ -1,0 +1,191 @@
+.section {
+  padding: 0 8vw 5rem;
+  background: var(--white);
+}
+
+.inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  min-height: 480px;
+}
+
+/* Editorial / Bold card */
+.editorialCard {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #c8b89a;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2.5rem;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+
+.editorialCard:hover {
+  transform: translateY(-4px);
+}
+
+.editorialBg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #c8b89a 0%, #b0957a 100%);
+}
+
+.editorialContent {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.6);
+  margin-bottom: 0.6rem;
+}
+
+.editorialTitle {
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.ctaLight {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--black);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.6rem;
+  border-radius: 2px;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.ctaLight:hover {
+  background: var(--accent-yellow);
+  color: var(--black);
+  transform: translateY(-1px);
+}
+
+.editorialShoe {
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-15deg);
+  width: 55%;
+  max-width: 280px;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+  transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+.editorialCard:hover .editorialShoe {
+  transform: translateY(-55%) rotate(-12deg) scale(1.05);
+}
+
+/* Women's card */
+.womensCard {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+
+.womensCard:hover {
+  transform: translateY(-4px);
+}
+
+.womensBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.womensCard:hover .womensBg {
+  transform: scale(1.04);
+}
+
+.womensOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.9) 0%,
+    rgba(0,0,0,0.4) 50%,
+    rgba(0,0,0,0.1) 100%
+  );
+}
+
+.womensContent {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2.5rem;
+}
+
+.womensEyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-yellow);
+  margin-bottom: 0.6rem;
+}
+
+.womensTitle {
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.ctaDark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.6rem;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 2px;
+  width: fit-content;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.ctaDark:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: var(--white);
+}
+
+@media (max-width: 768px) {
+  .inner { grid-template-columns: 1fr; min-height: auto; }
+  .editorialCard { min-height: 350px; }
+  .womensCard { min-height: 350px; }
+  .editorialShoe { width: 45%; }
+}
